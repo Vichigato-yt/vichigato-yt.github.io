@@ -15,6 +15,9 @@ footer{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bott
 #msg{font-size:clamp(16px,4.6vw,21px);line-height:1.45;max-width:520px;margin:0 auto 12px;min-height:4.4em;text-shadow:0 2px 6px #000}
 button{pointer-events:auto;font:bold 19px "Comic Sans MS","Comic Neue",cursive;background:#e0335a;color:#fff;border:3px dashed #fff;border-radius:18px;padding:11px 22px;cursor:pointer;transform:rotate(1.5deg);box-shadow:4px 5px 0 #0007}
 button:focus-visible{outline:4px solid #ffe45c}
+.video{display:inline-block;margin:12px 0 4px;pointer-events:auto;font:bold 19px "Comic Sans MS","Comic Neue",cursive;background:#e0335a;color:#fff;border:3px dashed #fff;border-radius:18px;padding:11px 22px;text-decoration:none;transform:rotate(-1.5deg);box-shadow:4px 5px 0 #0007}
+.video:focus-visible{outline:4px solid #ffe45c}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -23,6 +26,7 @@ button:focus-visible{outline:4px solid #ffe45c}
 <footer>
   <p id="msg" aria-live="polite"></p>
   <button id="btn">Ábreme</button>
+  <a id="video" class="video" href="https://youtu.be/IXt7MZ4o0XY" target="_blank" rel="noopener noreferrer" hidden>Ver el video</a>
 </footer>
 <script>
 const NOMBRE = "Ari";  
@@ -118,6 +122,7 @@ $("btn").onclick=()=>{
   acomodar();explotar(W/2,H*.45,paso===4?90:30);
   escribir(PASOS[paso-1]+(paso===4&&FIRMA?" — "+FIRMA:""));
   $("btn").textContent=["Sigue","Otra","Falta una","Ver otra vez"][paso-1];
+  $("video").hidden=paso!==PASOS.length;
 };
 </script>
 </body>
